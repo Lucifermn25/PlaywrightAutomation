@@ -1,6 +1,6 @@
 const {test,expect} = require('@playwright/test');
 
-test.only('practice test', async ({page})=>
+test('practice test', async ({page})=>
 {
 await page.goto("https://rahulshettyacademy.com/client");
 console.log(await page.title());
