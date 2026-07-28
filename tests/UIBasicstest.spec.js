@@ -49,23 +49,77 @@ test('Page Playwright test', async ({page})=> // .only is used to run only speci
 });
 // this will wait for the network to be idle before moving to the next step. 
 //It is used to wait for the page to load completely before moving to the next step.
-await page.waitForLoadState('networkidle'); 
+// await page.waitForLoadState('networkidle'); 
 //if the above code does not work use the below one instead
-await page.locator("[style*='block']").first().waitFor();
+// await page.locator("[style*='block']").first().waitFor();
 // .waitfor() works only for one element so if the locator returns multiple
 //then we need to use .first() or .nth() to specify which element we want to wait for.
 
-test.only('Page Playwright test 2', async ({page})=>
+test('Page Playwright test 2', async ({page})=>
 {       await page.goto("https://rahulshettyacademy.com/loginpagePractice/");
 
         const dropdown = page.locator('select.form-control');
         const username = page.locator('#username');
         const password = page.locator('#password');
-        const signinBtn = page.locator('input.btn');
+        const signinBtn = page.locator('#signInBtn');
+        const radiobtn = page.locator('.checkmark');
+        const popup = page.locator('#okayBtn');
+        const checkbox = page.locator('#terms');
+        const dashboardTitle = page.locator('.container h1');
+//[href*='documents-request'] > here u can use href* and then use anypart of the link text 
+        const blinkingtext = page.locator("[href*='documents-request']");
 
+        await username.fill('rahulshettyacademy');
+        await password.fill('Learning@830$3mK2');
         await dropdown.selectOption('consult');
-        await page.pause();
-        
-
+        await radiobtn.nth(1).click();
+        expect(radiobtn.nth(1)).toBeChecked();
+        console.log(await radiobtn.nth(1).isChecked());
+        await popup.click();
+        await checkbox.click();
+        expect(checkbox).toBeChecked();
+        console.log(await checkbox.isChecked());
+        await checkbox.uncheck();
+        // await page.pause();
+//assertions to make sure that the radiobutton is selected
+        await expect(blinkingtext).toHaveAttribute('class','blinkingText');
+        await signinBtn.click();
+        console.log(await dashboardTitle.textContent());
+        await expect(dashboardTitle).toBeVisible();
+        // await page.pause();
+ //automate blinking text or title
+ //wherever there is blinking text there will be a class called blinkingText. 
+ // So we can use that class to locate the element and get the text content of that element.
 })
 
+test.only('Child window handling', async ({browser})=>
+{
+        const context = await browser.newContext();
+        const page = await browser.newPage();
+        await page.goto("https://rahulshettyacademy.com/loginpagePractice/");
+
+        const blinkingtext = page.locator("[href*='documents-request']");
+
+        await blinkingtext.click();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+})
