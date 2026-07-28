@@ -54,3 +54,15 @@ await page.waitForLoadState('networkidle');
 await page.locator("[style*='block']").first().waitFor();
 // .waitfor() works only for one element so if the locator returns multiple
 //then we need to use .first() or .nth() to specify which element we want to wait for.
+
+test('Page Playwright test', async ({page})=>
+{       await page.goto("https://rahulshettyacademy.com/loginpagePractice/");
+        const dropdown = page.locator('select.form-control');
+        const username = page.locator('#username');
+        const password = page.locator('#password');
+        const signinBtn = page.locator('input.btn');
+        dropdown.selectOption('consult');
+
+
+})
+
