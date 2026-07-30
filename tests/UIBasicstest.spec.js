@@ -95,31 +95,22 @@ test('Page Playwright test 2', async ({page})=>
 test.only('Child window handling', async ({browser})=>
 {
         const context = await browser.newContext();
-        const page = await browser.newPage();
+        const page = await context.newPage();
         await page.goto("https://rahulshettyacademy.com/loginpagePractice/");
-
         const blinkingtext = page.locator("[href*='documents-request']");
+        const [newPage] = await Promise.all //helps to tie multiple steps parallelly together
+        ([
+        context.waitForEvent('page'), //wait for the child page to open pending,rejected,fulfilled
+        blinkingtext.click(),
+        ]) //child page event will get triggered
 
-        await blinkingtext.click();
+        const text = await newPage.locator('.red').textContent();
+        const arrayText = text.split("@");
+        const domain = arrayText[1].split(" ")[0];
+        console.log(domain);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        await page.locator('#username').fill(domain);
+        console.log(await page.locator('#username').inputValue());
+// using inputValue() instead of textContent() because last visited page was subpage and the username is in main page
 
 })
