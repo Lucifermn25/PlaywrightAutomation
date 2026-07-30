@@ -92,7 +92,7 @@ test('Page Playwright test 2', async ({page})=>
  // So we can use that class to locate the element and get the text content of that element.
 })
 
-test.only('Child window handling', async ({browser})=>
+test('Child window handling', async ({browser})=>
 {
         const context = await browser.newContext();
         const page = await context.newPage();
