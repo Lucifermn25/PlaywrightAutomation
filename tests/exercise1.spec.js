@@ -31,6 +31,12 @@ const cartButton = page.locator('.btn-custom');
 const MycartText = page.locator('div.heading h1');
 const CheckoutBtn = page.locator('.totalRow button');
 const CCbtn = page.locator('.active');
+const CVV = page.locator('.ng-untouched input');
+const Shipping = page.locator('.mt-5 input');
+const SearchBox = page.locator('.ta-item');
+const PlaceOrder = page.locator('.action__submit');
+const Orderplaced = page.locator('.hero-primary');
+const OrderID = page.locator('.box label');
 
 // Generate fake data once, reuse throughout the test
   const fakeFirstName = faker.person.firstName().slice(0, 12);
@@ -68,5 +74,12 @@ await cartButton.nth(2).click();
 await expect(MycartText).toHaveText("My Cart");
 await CheckoutBtn.click();
 await expect(CCbtn).toBeVisible();
+await CVV.nth(1).fill('252');
+await CVV.nth(2).fill(fakeFirstName);
+await Shipping.nth(1).pressSequentially('India');
+await SearchBox.nth(1).waitFor({ state: 'visible', timeout: 1000 });
+await SearchBox.nth(1).click();
+await PlaceOrder.click();
+await expect(Orderplaced).toHaveText('Thankyou for the order.');
 
 })
